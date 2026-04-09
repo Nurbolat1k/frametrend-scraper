@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: frametrend-scraper
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: frankfurt
+    plan: free
+    envVars:
+      - key: EXPO_PUBLIC_SUPABASE_URL
+        value: https://ksiskuupjoffazulkpxm.supabase.co
+      - key: EXPO_PUBLIC_SUPABASE_ANON_KEY
+        value: sb_publishable_VEYamGhBkmCyzZVlHpi-Qw_jwm0xl2f
+      - key: PLAYWRIGHT_BROWSERS_PATH
+        value: /ms-playwright
+    healthCheckPath: /health
+    autoDeploy: false
